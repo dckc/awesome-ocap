@@ -136,6 +136,45 @@ def main(argv, cwd):
 
 If a path string must be constrained to stay under `cwd`, enforce that separately. `cwd / user_input` does not by itself reject absolute paths or `..` traversal.
 
+Don't inject a reader function in place of a path. Bad:
+
+```py
+def main(argv, read_text, stdout):
+    print(read_text(argv[1]), file=stdout)
+
+
+if __name__ == "__main__":
+    def _script_io():
+        from pathlib import Path
+        from sys import argv, stdout
+
+        return main(list(argv), read_text=lambda p: Path(p).read_text(), stdout=stdout)
+```
+
+The lambda turns any string into a read of any file: no narrower than `cwd`, it hides a `Path(...)` construction inside the boundary, and it reinvents part of the `Path` API under a per-script name (`read_text`, `read_bytes`, `load`, ...). Pass `cwd` and write `(cwd / argv[1]).read_text()`.
+
+To test, inject a fake path, as you would any other capability: pytest's `tmp_path`, or just enough of `Path` for the code at hand:
+
+```py
+class FakeDir:
+    """Enough of Path for main(): `/` and read_text()."""
+
+    def __init__(self, files, name=None):
+        self._files, self._name = files, name
+
+    def __truediv__(self, name):
+        return FakeDir(self._files, name)
+
+    def read_text(self, encoding=None):
+        return self._files[self._name]
+
+
+def test_main():
+    out = io.StringIO()
+    main(["prog", "a.txt"], cwd=FakeDir({"a.txt": "hi"}), stdout=out)
+    assert out.getvalue() == "hi\n"
+```
+
 ## Platform-Dependent Path Semantics
 
 `os.path.join(...)` and related `os.path` helpers use the host platform's path flavor. A test written on Linux can behave differently on Windows.
