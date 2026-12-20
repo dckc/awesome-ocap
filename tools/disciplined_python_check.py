@@ -12,6 +12,11 @@ Current limits:
   ``my_open(path)`` is not reported.
 - Dynamic name lookup is out of scope. For example, ``globals()["open"](path)``
   is not reported.
+
+TODO: the event loop. ``asyncio.get_running_loop()`` hands any module the loop, whose
+methods (``subprocess_exec``, ``create_connection``, ``create_unix_server``,
+``add_reader``, ...) reach processes and the network unreported: the checker sees
+names, not objects. Flag getting the loop, or those methods on any object.
 """
 
 from __future__ import annotations
