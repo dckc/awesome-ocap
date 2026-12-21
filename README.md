@@ -198,7 +198,6 @@ Or for a detailed explanation: [What Are Capabilities?](https://web.archive.org/
   - python
     - [Flask-Security-Too](https://flask-security-too.readthedocs.io/) — security extension for Flask with token-based password reset and email confirmation using time-limited, signed URLs.
 
-      - 2024-01 — [AppSeed blog: How to use Flask-Security-Too in a Flask project](https://blog.appseed.us/how-to-use-flask-security-too-into-a-flask-project/)  
       - 2023-10 — [Release 5.3.0](https://pypi.org/project/Flask-Security-Too/5.3.0/) — adds configurable token expiration and improved email templates  
       - 2015-12 — [Stack Overflow: Flask-Security reset password Q&A](https://stackoverflow.com/questions/34310143/flask-security-reset-password)
 
