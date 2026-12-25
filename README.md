@@ -244,6 +244,13 @@ Or for a detailed explanation: [What Are Capabilities?](https://web.archive.org/
   - [Cadence](https://developers.flow.com/cadence) is a smart contract language with resources (linear types) and capability security.
     Its static type system has direct support for object-capability security. For example, the facade pattern is natively supported, and the type system has special down-casting rules to express access control patterns.
 
+  - [Fides](https://github.com/pledgeandgrow/fid) is a self-hosted systems
+    programming language with borrow checking, value semantics and
+    capability-based sandboxing: `use module with { IO, FS }` grants a
+    module only the capabilities it declares, checked at compile time.
+    Its compiler is written in Fides itself and emits PE, ELF, WASM and
+    bare-metal machine code with no assembler or linker.
+
 <a name="os"></a>
 ## Operating Systems
 
