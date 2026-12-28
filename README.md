@@ -244,6 +244,9 @@ Or for a detailed explanation: [What Are Capabilities?](https://web.archive.org/
   - [Cadence](https://developers.flow.com/cadence) is a smart contract language with resources (linear types) and capability security.
     Its static type system has direct support for object-capability security. For example, the facade pattern is natively supported, and the type system has special down-casting rules to express access control patterns.
 
+  - [Blood](https://blood-lang.org/) is a general-purpose language with typed service effects: functions declare required ambient capabilities with `needs { ... }`, and roots wire service implementations with `provide { ... }`.
+
+
 <a name="os"></a>
 ## Operating Systems
 
